@@ -1,0 +1,3407 @@
+{
+  "version": "1.0-smscode",
+  "rules": [
+    {
+      "id": "xsc-bank-cn.bank.hsbc-china-verification-code-after-label",
+      "name": "[SmsCode] 汇丰银行中国 汇丰银行中国",
+      "priority": 700,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?<=验证码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.bank.hsbc-china",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-bank-cn.bank.icbc-verification-password-after-label",
+      "name": "[SmsCode] 中国工商银行 工商银行",
+      "priority": 699,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?<=验证密码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.bank.icbc",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-carrier-cn.carrier.china-mobile-cloud-drive-reward-code-after-label",
+      "name": "[SmsCode] 中国移动云盘 中国移动云盘",
+      "priority": 698,
+      "match": {
+        "body_must_contain": [
+          "领奖验证码"
+        ],
+        "body_pattern": "(?<=领奖验证码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.carrier.china-mobile-cloud-drive",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-carrier-cn.carrier.china-mobile-cloud-drive-generic-verification-code",
+      "name": "[SmsCode] 中国移动云盘 中国移动云盘",
+      "priority": 697,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?i)验证密码[^0-9A-Za-z\\n]{0,30}?(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.carrier.china-mobile-cloud-drive",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-carrier-cn.carrier.china-mobile-verification-password-after-label",
+      "name": "[SmsCode] 中国移动 中国移动",
+      "priority": 696,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?<=验证密码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.carrier.china-mobile",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-portal-cn.portal.unified-login-sdp-login-code-after-label",
+      "name": "[SmsCode] 统一门户登录 SDP统一门户",
+      "priority": 695,
+      "match": {
+        "body_must_contain": [
+          "登录验证码"
+        ],
+        "body_pattern": "(?:(?<=登录验证码[:：])|(?<=登录验证码为[:：]))(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.portal.unified-login",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-code",
+      "name": "[SmsCode] 中文通用验证码规则 验证码",
+      "priority": 694,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?i)验证码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-code-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证码",
+      "priority": 693,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-code",
+      "name": "[SmsCode] 中文通用验证码规则 验证码",
+      "priority": 692,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?i)验证码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-code-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证码",
+      "priority": 691,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyanma",
+      "name": "[SmsCode] 中文通用验证码规则 校验码",
+      "priority": 690,
+      "match": {
+        "body_must_contain": [
+          "校验码"
+        ],
+        "body_pattern": "(?i)校验码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校验码",
+      "priority": 689,
+      "match": {
+        "body_must_contain": [
+          "校验码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校验码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyanma",
+      "name": "[SmsCode] 中文通用验证码规则 校验码",
+      "priority": 688,
+      "match": {
+        "body_must_contain": [
+          "校验码"
+        ],
+        "body_pattern": "(?i)校验码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校验码",
+      "priority": 687,
+      "match": {
+        "body_must_contain": [
+          "校验码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校验码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jianyanma",
+      "name": "[SmsCode] 中文通用验证码规则 检验码",
+      "priority": 686,
+      "match": {
+        "body_must_contain": [
+          "检验码"
+        ],
+        "body_pattern": "(?i)检验码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jianyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 检验码",
+      "priority": 685,
+      "match": {
+        "body_must_contain": [
+          "检验码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?检验码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jianyanma",
+      "name": "[SmsCode] 中文通用验证码规则 检验码",
+      "priority": 684,
+      "match": {
+        "body_must_contain": [
+          "检验码"
+        ],
+        "body_pattern": "(?i)检验码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jianyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 检验码",
+      "priority": 683,
+      "match": {
+        "body_must_contain": [
+          "检验码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?检验码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-querenma",
+      "name": "[SmsCode] 中文通用验证码规则 确认码",
+      "priority": 682,
+      "match": {
+        "body_must_contain": [
+          "确认码"
+        ],
+        "body_pattern": "(?i)确认码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-querenma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 确认码",
+      "priority": 681,
+      "match": {
+        "body_must_contain": [
+          "确认码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?确认码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-querenma",
+      "name": "[SmsCode] 中文通用验证码规则 确认码",
+      "priority": 680,
+      "match": {
+        "body_must_contain": [
+          "确认码"
+        ],
+        "body_pattern": "(?i)确认码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-querenma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 确认码",
+      "priority": 679,
+      "match": {
+        "body_must_contain": [
+          "确认码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?确认码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jihuoma",
+      "name": "[SmsCode] 中文通用验证码规则 激活码",
+      "priority": 678,
+      "match": {
+        "body_must_contain": [
+          "激活码"
+        ],
+        "body_pattern": "(?i)激活码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jihuoma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活码",
+      "priority": 677,
+      "match": {
+        "body_must_contain": [
+          "激活码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jihuoma",
+      "name": "[SmsCode] 中文通用验证码规则 激活码",
+      "priority": 676,
+      "match": {
+        "body_must_contain": [
+          "激活码"
+        ],
+        "body_pattern": "(?i)激活码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jihuoma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活码",
+      "priority": 675,
+      "match": {
+        "body_must_contain": [
+          "激活码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaima",
+      "name": "[SmsCode] 中文通用验证码规则 动态码",
+      "priority": 674,
+      "match": {
+        "body_must_contain": [
+          "动态码"
+        ],
+        "body_pattern": "(?i)动态码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态码",
+      "priority": 673,
+      "match": {
+        "body_must_contain": [
+          "动态码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaima",
+      "name": "[SmsCode] 中文通用验证码规则 动态码",
+      "priority": 672,
+      "match": {
+        "body_must_contain": [
+          "动态码"
+        ],
+        "body_pattern": "(?i)动态码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态码",
+      "priority": 671,
+      "match": {
+        "body_must_contain": [
+          "动态码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-anquanma",
+      "name": "[SmsCode] 中文通用验证码规则 安全码",
+      "priority": 670,
+      "match": {
+        "body_must_contain": [
+          "安全码"
+        ],
+        "body_pattern": "(?i)安全码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-anquanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 安全码",
+      "priority": 669,
+      "match": {
+        "body_must_contain": [
+          "安全码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?安全码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-anquanma",
+      "name": "[SmsCode] 中文通用验证码规则 安全码",
+      "priority": 668,
+      "match": {
+        "body_must_contain": [
+          "安全码"
+        ],
+        "body_pattern": "(?i)安全码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-anquanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 安全码",
+      "priority": 667,
+      "match": {
+        "body_must_contain": [
+          "安全码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?安全码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-yanzhengdaima",
+      "name": "[SmsCode] 中文通用验证码规则 验证代码",
+      "priority": 666,
+      "match": {
+        "body_must_contain": [
+          "验证代码"
+        ],
+        "body_pattern": "(?i)验证代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-yanzhengdaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证代码",
+      "priority": 665,
+      "match": {
+        "body_must_contain": [
+          "验证代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-yanzhengdaima",
+      "name": "[SmsCode] 中文通用验证码规则 验证代码",
+      "priority": 664,
+      "match": {
+        "body_must_contain": [
+          "验证代码"
+        ],
+        "body_pattern": "(?i)验证代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-yanzhengdaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证代码",
+      "priority": 663,
+      "match": {
+        "body_must_contain": [
+          "验证代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 校验代码",
+      "priority": 662,
+      "match": {
+        "body_must_contain": [
+          "校验代码"
+        ],
+        "body_pattern": "(?i)校验代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校验代码",
+      "priority": 661,
+      "match": {
+        "body_must_contain": [
+          "校验代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校验代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 校验代码",
+      "priority": 660,
+      "match": {
+        "body_must_contain": [
+          "校验代码"
+        ],
+        "body_pattern": "(?i)校验代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校验代码",
+      "priority": 659,
+      "match": {
+        "body_must_contain": [
+          "校验代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校验代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jianyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 检验代码",
+      "priority": 658,
+      "match": {
+        "body_must_contain": [
+          "检验代码"
+        ],
+        "body_pattern": "(?i)检验代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jianyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 检验代码",
+      "priority": 657,
+      "match": {
+        "body_must_contain": [
+          "检验代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?检验代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jianyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 检验代码",
+      "priority": 656,
+      "match": {
+        "body_must_contain": [
+          "检验代码"
+        ],
+        "body_pattern": "(?i)检验代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jianyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 检验代码",
+      "priority": 655,
+      "match": {
+        "body_must_contain": [
+          "检验代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?检验代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jihuodaima",
+      "name": "[SmsCode] 中文通用验证码规则 激活代码",
+      "priority": 654,
+      "match": {
+        "body_must_contain": [
+          "激活代码"
+        ],
+        "body_pattern": "(?i)激活代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jihuodaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活代码",
+      "priority": 653,
+      "match": {
+        "body_must_contain": [
+          "激活代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jihuodaima",
+      "name": "[SmsCode] 中文通用验证码规则 激活代码",
+      "priority": 652,
+      "match": {
+        "body_must_contain": [
+          "激活代码"
+        ],
+        "body_pattern": "(?i)激活代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jihuodaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活代码",
+      "priority": 651,
+      "match": {
+        "body_must_contain": [
+          "激活代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-querendaima",
+      "name": "[SmsCode] 中文通用验证码规则 确认代码",
+      "priority": 650,
+      "match": {
+        "body_must_contain": [
+          "确认代码"
+        ],
+        "body_pattern": "(?i)确认代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-querendaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 确认代码",
+      "priority": 649,
+      "match": {
+        "body_must_contain": [
+          "确认代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?确认代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-querendaima",
+      "name": "[SmsCode] 中文通用验证码规则 确认代码",
+      "priority": 648,
+      "match": {
+        "body_must_contain": [
+          "确认代码"
+        ],
+        "body_pattern": "(?i)确认代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-querendaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 确认代码",
+      "priority": 647,
+      "match": {
+        "body_must_contain": [
+          "确认代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?确认代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaidaima",
+      "name": "[SmsCode] 中文通用验证码规则 动态代码",
+      "priority": 646,
+      "match": {
+        "body_must_contain": [
+          "动态代码"
+        ],
+        "body_pattern": "(?i)动态代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaidaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态代码",
+      "priority": 645,
+      "match": {
+        "body_must_contain": [
+          "动态代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaidaima",
+      "name": "[SmsCode] 中文通用验证码规则 动态代码",
+      "priority": 644,
+      "match": {
+        "body_must_contain": [
+          "动态代码"
+        ],
+        "body_pattern": "(?i)动态代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaidaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态代码",
+      "priority": 643,
+      "match": {
+        "body_must_contain": [
+          "动态代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-anquandaima",
+      "name": "[SmsCode] 中文通用验证码规则 安全代码",
+      "priority": 642,
+      "match": {
+        "body_must_contain": [
+          "安全代码"
+        ],
+        "body_pattern": "(?i)安全代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-anquandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 安全代码",
+      "priority": 641,
+      "match": {
+        "body_must_contain": [
+          "安全代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?安全代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-anquandaima",
+      "name": "[SmsCode] 中文通用验证码规则 安全代码",
+      "priority": 640,
+      "match": {
+        "body_must_contain": [
+          "安全代码"
+        ],
+        "body_pattern": "(?i)安全代码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-anquandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 安全代码",
+      "priority": 639,
+      "match": {
+        "body_must_contain": [
+          "安全代码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?安全代码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dengruma",
+      "name": "[SmsCode] 中文通用验证码规则 登入码",
+      "priority": 638,
+      "match": {
+        "body_must_contain": [
+          "登入码"
+        ],
+        "body_pattern": "(?i)登入码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dengruma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 登入码",
+      "priority": 637,
+      "match": {
+        "body_must_contain": [
+          "登入码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?登入码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dengruma",
+      "name": "[SmsCode] 中文通用验证码规则 登入码",
+      "priority": 636,
+      "match": {
+        "body_must_contain": [
+          "登入码"
+        ],
+        "body_pattern": "(?i)登入码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dengruma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 登入码",
+      "priority": 635,
+      "match": {
+        "body_must_contain": [
+          "登入码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?登入码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-renzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 认证码",
+      "priority": 634,
+      "match": {
+        "body_must_contain": [
+          "认证码"
+        ],
+        "body_pattern": "(?i)认证码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-renzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 认证码",
+      "priority": 633,
+      "match": {
+        "body_must_contain": [
+          "认证码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?认证码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-renzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 认证码",
+      "priority": 632,
+      "match": {
+        "body_must_contain": [
+          "认证码"
+        ],
+        "body_pattern": "(?i)认证码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-renzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 认证码",
+      "priority": 631,
+      "match": {
+        "body_must_contain": [
+          "认证码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?认证码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-shibiema",
+      "name": "[SmsCode] 中文通用验证码规则 识别码",
+      "priority": 630,
+      "match": {
+        "body_must_contain": [
+          "识别码"
+        ],
+        "body_pattern": "(?i)识别码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-shibiema-rev",
+      "name": "[SmsCode] 中文通用验证码规则 识别码",
+      "priority": 629,
+      "match": {
+        "body_must_contain": [
+          "识别码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?识别码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-shibiema",
+      "name": "[SmsCode] 中文通用验证码规则 识别码",
+      "priority": 628,
+      "match": {
+        "body_must_contain": [
+          "识别码"
+        ],
+        "body_pattern": "(?i)识别码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-shibiema-rev",
+      "name": "[SmsCode] 中文通用验证码规则 识别码",
+      "priority": 627,
+      "match": {
+        "body_must_contain": [
+          "识别码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?识别码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-duanxinkouling",
+      "name": "[SmsCode] 中文通用验证码规则 短信口令",
+      "priority": 626,
+      "match": {
+        "body_must_contain": [
+          "短信口令"
+        ],
+        "body_pattern": "(?i)短信口令[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-duanxinkouling-rev",
+      "name": "[SmsCode] 中文通用验证码规则 短信口令",
+      "priority": 625,
+      "match": {
+        "body_must_contain": [
+          "短信口令"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?短信口令"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-duanxinkouling",
+      "name": "[SmsCode] 中文通用验证码规则 短信口令",
+      "priority": 624,
+      "match": {
+        "body_must_contain": [
+          "短信口令"
+        ],
+        "body_pattern": "(?i)短信口令[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-duanxinkouling-rev",
+      "name": "[SmsCode] 中文通用验证码规则 短信口令",
+      "priority": 623,
+      "match": {
+        "body_must_contain": [
+          "短信口令"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?短信口令"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaimima",
+      "name": "[SmsCode] 中文通用验证码规则 动态密码",
+      "priority": 622,
+      "match": {
+        "body_must_contain": [
+          "动态密码"
+        ],
+        "body_pattern": "(?i)动态密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaimima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态密码",
+      "priority": 621,
+      "match": {
+        "body_must_contain": [
+          "动态密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaimima",
+      "name": "[SmsCode] 中文通用验证码规则 动态密码",
+      "priority": 620,
+      "match": {
+        "body_must_contain": [
+          "动态密码"
+        ],
+        "body_pattern": "(?i)动态密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaimima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态密码",
+      "priority": 619,
+      "match": {
+        "body_must_contain": [
+          "动态密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-yanzhengmima",
+      "name": "[SmsCode] 中文通用验证码规则 验证密码",
+      "priority": 618,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?i)验证密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-yanzhengmima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证密码",
+      "priority": 617,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-yanzhengmima",
+      "name": "[SmsCode] 中文通用验证码规则 验证密码",
+      "priority": 616,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?i)验证密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-yanzhengmima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 验证密码",
+      "priority": 615,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?验证密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyima",
+      "name": "[SmsCode] 中文通用验证码规则 交易码",
+      "priority": 614,
+      "match": {
+        "body_must_contain": [
+          "交易码"
+        ],
+        "body_pattern": "(?i)交易码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-jiaoyima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 交易码",
+      "priority": 613,
+      "match": {
+        "body_must_contain": [
+          "交易码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?交易码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyima",
+      "name": "[SmsCode] 中文通用验证码规则 交易码",
+      "priority": 612,
+      "match": {
+        "body_must_contain": [
+          "交易码"
+        ],
+        "body_pattern": "(?i)交易码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-jiaoyima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 交易码",
+      "priority": 611,
+      "match": {
+        "body_must_contain": [
+          "交易码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?交易码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-shangwangmima",
+      "name": "[SmsCode] 中文通用验证码规则 上网密码",
+      "priority": 610,
+      "match": {
+        "body_must_contain": [
+          "上网密码"
+        ],
+        "body_pattern": "(?i)上网密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-shangwangmima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 上网密码",
+      "priority": 609,
+      "match": {
+        "body_must_contain": [
+          "上网密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?上网密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-shangwangmima",
+      "name": "[SmsCode] 中文通用验证码规则 上网密码",
+      "priority": 608,
+      "match": {
+        "body_must_contain": [
+          "上网密码"
+        ],
+        "body_pattern": "(?i)上网密码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-shangwangmima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 上网密码",
+      "priority": 607,
+      "match": {
+        "body_must_contain": [
+          "上网密码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?上网密码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-suijima",
+      "name": "[SmsCode] 中文通用验证码规则 随机码",
+      "priority": 606,
+      "match": {
+        "body_must_contain": [
+          "随机码"
+        ],
+        "body_pattern": "(?i)随机码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-suijima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 随机码",
+      "priority": 605,
+      "match": {
+        "body_must_contain": [
+          "随机码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?随机码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-suijima",
+      "name": "[SmsCode] 中文通用验证码规则 随机码",
+      "priority": 604,
+      "match": {
+        "body_must_contain": [
+          "随机码"
+        ],
+        "body_pattern": "(?i)随机码[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-suijima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 随机码",
+      "priority": 603,
+      "match": {
+        "body_must_contain": [
+          "随机码"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?随机码"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaikouling",
+      "name": "[SmsCode] 中文通用验证码规则 动态口令",
+      "priority": 602,
+      "match": {
+        "body_must_contain": [
+          "动态口令"
+        ],
+        "body_pattern": "(?i)动态口令[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-dongtaikouling-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态口令",
+      "priority": 601,
+      "match": {
+        "body_must_contain": [
+          "动态口令"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态口令"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaikouling",
+      "name": "[SmsCode] 中文通用验证码规则 动态口令",
+      "priority": 600,
+      "match": {
+        "body_must_contain": [
+          "动态口令"
+        ],
+        "body_pattern": "(?i)动态口令[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-dongtaikouling-rev",
+      "name": "[SmsCode] 中文通用验证码规则 动态口令",
+      "priority": 599,
+      "match": {
+        "body_must_contain": [
+          "动态口令"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?动态口令"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-yanzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 驗證碼",
+      "priority": 598,
+      "match": {
+        "body_must_contain": [
+          "驗證碼"
+        ],
+        "body_pattern": "(?i)驗證碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-yanzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 驗證碼",
+      "priority": 597,
+      "match": {
+        "body_must_contain": [
+          "驗證碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?驗證碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-yanzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 驗證碼",
+      "priority": 596,
+      "match": {
+        "body_must_contain": [
+          "驗證碼"
+        ],
+        "body_pattern": "(?i)驗證碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-yanzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 驗證碼",
+      "priority": 595,
+      "match": {
+        "body_must_contain": [
+          "驗證碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?驗證碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jiaoyanma",
+      "name": "[SmsCode] 中文通用验证码规则 校驗碼",
+      "priority": 594,
+      "match": {
+        "body_must_contain": [
+          "校驗碼"
+        ],
+        "body_pattern": "(?i)校驗碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jiaoyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校驗碼",
+      "priority": 593,
+      "match": {
+        "body_must_contain": [
+          "校驗碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校驗碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jiaoyanma",
+      "name": "[SmsCode] 中文通用验证码规则 校驗碼",
+      "priority": 592,
+      "match": {
+        "body_must_contain": [
+          "校驗碼"
+        ],
+        "body_pattern": "(?i)校驗碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jiaoyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校驗碼",
+      "priority": 591,
+      "match": {
+        "body_must_contain": [
+          "校驗碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校驗碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jianyanma",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗碼",
+      "priority": 590,
+      "match": {
+        "body_must_contain": [
+          "檢驗碼"
+        ],
+        "body_pattern": "(?i)檢驗碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jianyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗碼",
+      "priority": 589,
+      "match": {
+        "body_must_contain": [
+          "檢驗碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?檢驗碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jianyanma",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗碼",
+      "priority": 588,
+      "match": {
+        "body_must_contain": [
+          "檢驗碼"
+        ],
+        "body_pattern": "(?i)檢驗碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jianyanma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗碼",
+      "priority": 587,
+      "match": {
+        "body_must_contain": [
+          "檢驗碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?檢驗碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-querenma",
+      "name": "[SmsCode] 中文通用验证码规则 確認碼",
+      "priority": 586,
+      "match": {
+        "body_must_contain": [
+          "確認碼"
+        ],
+        "body_pattern": "(?i)確認碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-querenma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 確認碼",
+      "priority": 585,
+      "match": {
+        "body_must_contain": [
+          "確認碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?確認碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-querenma",
+      "name": "[SmsCode] 中文通用验证码规则 確認碼",
+      "priority": 584,
+      "match": {
+        "body_must_contain": [
+          "確認碼"
+        ],
+        "body_pattern": "(?i)確認碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-querenma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 確認碼",
+      "priority": 583,
+      "match": {
+        "body_must_contain": [
+          "確認碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?確認碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jihuoma",
+      "name": "[SmsCode] 中文通用验证码规则 激活碼",
+      "priority": 582,
+      "match": {
+        "body_must_contain": [
+          "激活碼"
+        ],
+        "body_pattern": "(?i)激活碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jihuoma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活碼",
+      "priority": 581,
+      "match": {
+        "body_must_contain": [
+          "激活碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jihuoma",
+      "name": "[SmsCode] 中文通用验证码规则 激活碼",
+      "priority": 580,
+      "match": {
+        "body_must_contain": [
+          "激活碼"
+        ],
+        "body_pattern": "(?i)激活碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jihuoma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活碼",
+      "priority": 579,
+      "match": {
+        "body_must_contain": [
+          "激活碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dongtaima",
+      "name": "[SmsCode] 中文通用验证码规则 動態碼",
+      "priority": 578,
+      "match": {
+        "body_must_contain": [
+          "動態碼"
+        ],
+        "body_pattern": "(?i)動態碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dongtaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 動態碼",
+      "priority": 577,
+      "match": {
+        "body_must_contain": [
+          "動態碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?動態碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dongtaima",
+      "name": "[SmsCode] 中文通用验证码规则 動態碼",
+      "priority": 576,
+      "match": {
+        "body_must_contain": [
+          "動態碼"
+        ],
+        "body_pattern": "(?i)動態碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dongtaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 動態碼",
+      "priority": 575,
+      "match": {
+        "body_must_contain": [
+          "動態碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?動態碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-yanzhengdaima",
+      "name": "[SmsCode] 中文通用验证码规则 驗證代碼",
+      "priority": 574,
+      "match": {
+        "body_must_contain": [
+          "驗證代碼"
+        ],
+        "body_pattern": "(?i)驗證代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-yanzhengdaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 驗證代碼",
+      "priority": 573,
+      "match": {
+        "body_must_contain": [
+          "驗證代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?驗證代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-yanzhengdaima",
+      "name": "[SmsCode] 中文通用验证码规则 驗證代碼",
+      "priority": 572,
+      "match": {
+        "body_must_contain": [
+          "驗證代碼"
+        ],
+        "body_pattern": "(?i)驗證代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-yanzhengdaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 驗證代碼",
+      "priority": 571,
+      "match": {
+        "body_must_contain": [
+          "驗證代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?驗證代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jiaoyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 校驗代碼",
+      "priority": 570,
+      "match": {
+        "body_must_contain": [
+          "校驗代碼"
+        ],
+        "body_pattern": "(?i)校驗代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jiaoyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校驗代碼",
+      "priority": 569,
+      "match": {
+        "body_must_contain": [
+          "校驗代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校驗代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jiaoyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 校驗代碼",
+      "priority": 568,
+      "match": {
+        "body_must_contain": [
+          "校驗代碼"
+        ],
+        "body_pattern": "(?i)校驗代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jiaoyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 校驗代碼",
+      "priority": 567,
+      "match": {
+        "body_must_contain": [
+          "校驗代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?校驗代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jianyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗代碼",
+      "priority": 566,
+      "match": {
+        "body_must_contain": [
+          "檢驗代碼"
+        ],
+        "body_pattern": "(?i)檢驗代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jianyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗代碼",
+      "priority": 565,
+      "match": {
+        "body_must_contain": [
+          "檢驗代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?檢驗代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jianyandaima",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗代碼",
+      "priority": 564,
+      "match": {
+        "body_must_contain": [
+          "檢驗代碼"
+        ],
+        "body_pattern": "(?i)檢驗代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jianyandaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 檢驗代碼",
+      "priority": 563,
+      "match": {
+        "body_must_contain": [
+          "檢驗代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?檢驗代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-querendaima",
+      "name": "[SmsCode] 中文通用验证码规则 確認代碼",
+      "priority": 562,
+      "match": {
+        "body_must_contain": [
+          "確認代碼"
+        ],
+        "body_pattern": "(?i)確認代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-querendaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 確認代碼",
+      "priority": 561,
+      "match": {
+        "body_must_contain": [
+          "確認代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?確認代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-querendaima",
+      "name": "[SmsCode] 中文通用验证码规则 確認代碼",
+      "priority": 560,
+      "match": {
+        "body_must_contain": [
+          "確認代碼"
+        ],
+        "body_pattern": "(?i)確認代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-querendaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 確認代碼",
+      "priority": 559,
+      "match": {
+        "body_must_contain": [
+          "確認代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?確認代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jihuodaima",
+      "name": "[SmsCode] 中文通用验证码规则 激活代碼",
+      "priority": 558,
+      "match": {
+        "body_must_contain": [
+          "激活代碼"
+        ],
+        "body_pattern": "(?i)激活代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-jihuodaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活代碼",
+      "priority": 557,
+      "match": {
+        "body_must_contain": [
+          "激活代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jihuodaima",
+      "name": "[SmsCode] 中文通用验证码规则 激活代碼",
+      "priority": 556,
+      "match": {
+        "body_must_contain": [
+          "激活代碼"
+        ],
+        "body_pattern": "(?i)激活代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-jihuodaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 激活代碼",
+      "priority": 555,
+      "match": {
+        "body_must_contain": [
+          "激活代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?激活代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dongtaidaima",
+      "name": "[SmsCode] 中文通用验证码规则 動態代碼",
+      "priority": 554,
+      "match": {
+        "body_must_contain": [
+          "動態代碼"
+        ],
+        "body_pattern": "(?i)動態代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dongtaidaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 動態代碼",
+      "priority": 553,
+      "match": {
+        "body_must_contain": [
+          "動態代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?動態代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dongtaidaima",
+      "name": "[SmsCode] 中文通用验证码规则 動態代碼",
+      "priority": 552,
+      "match": {
+        "body_must_contain": [
+          "動態代碼"
+        ],
+        "body_pattern": "(?i)動態代碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dongtaidaima-rev",
+      "name": "[SmsCode] 中文通用验证码规则 動態代碼",
+      "priority": 551,
+      "match": {
+        "body_must_contain": [
+          "動態代碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?動態代碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dengruma",
+      "name": "[SmsCode] 中文通用验证码规则 登入碼",
+      "priority": 550,
+      "match": {
+        "body_must_contain": [
+          "登入碼"
+        ],
+        "body_pattern": "(?i)登入碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-dengruma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 登入碼",
+      "priority": 549,
+      "match": {
+        "body_must_contain": [
+          "登入碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?登入碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dengruma",
+      "name": "[SmsCode] 中文通用验证码规则 登入碼",
+      "priority": 548,
+      "match": {
+        "body_must_contain": [
+          "登入碼"
+        ],
+        "body_pattern": "(?i)登入碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-dengruma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 登入碼",
+      "priority": 547,
+      "match": {
+        "body_must_contain": [
+          "登入碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?登入碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-renzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 認證碼",
+      "priority": 546,
+      "match": {
+        "body_must_contain": [
+          "認證碼"
+        ],
+        "body_pattern": "(?i)認證碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-renzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 認證碼",
+      "priority": 545,
+      "match": {
+        "body_must_contain": [
+          "認證碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?認證碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-renzhengma",
+      "name": "[SmsCode] 中文通用验证码规则 認證碼",
+      "priority": 544,
+      "match": {
+        "body_must_contain": [
+          "認證碼"
+        ],
+        "body_pattern": "(?i)認證碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-renzhengma-rev",
+      "name": "[SmsCode] 中文通用验证码规则 認證碼",
+      "priority": 543,
+      "match": {
+        "body_must_contain": [
+          "認證碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?認證碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-shibiema",
+      "name": "[SmsCode] 中文通用验证码规则 識別碼",
+      "priority": 542,
+      "match": {
+        "body_must_contain": [
+          "識別碼"
+        ],
+        "body_pattern": "(?i)識別碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-numeric-t-shibiema-rev",
+      "name": "[SmsCode] 中文通用验证码规则 識別碼",
+      "priority": 541,
+      "match": {
+        "body_must_contain": [
+          "識別碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?識別碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-shibiema",
+      "name": "[SmsCode] 中文通用验证码规则 識別碼",
+      "priority": 540,
+      "match": {
+        "body_must_contain": [
+          "識別碼"
+        ],
+        "body_pattern": "(?i)識別碼[^0-9A-Za-z\\n]{0,30}?(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-general-cn.general.default-cn-default-alphanumeric-t-shibiema-rev",
+      "name": "[SmsCode] 中文通用验证码规则 識別碼",
+      "priority": 539,
+      "match": {
+        "body_must_contain": [
+          "識別碼"
+        ],
+        "body_pattern": "(?i)(?<![a-zA-Z0-9])([a-zA-Z0-9]{4,8})(?![a-zA-Z0-9])[^0-9\\n]{0,30}?識別碼"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.general.default",
+      "created_at": "2026-12-04"
+    }
+  ]
+}

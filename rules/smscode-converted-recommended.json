@@ -1,0 +1,110 @@
+{
+  "version": "1.0-smscode-rec",
+  "rules": [
+    {
+      "id": "xsc-bank-cn.bank.hsbc-china-verification-code-after-label",
+      "name": "[SmsCode] 汇丰银行中国 汇丰银行中国",
+      "priority": 700,
+      "match": {
+        "body_must_contain": [
+          "验证码"
+        ],
+        "body_pattern": "(?<=验证码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.bank.hsbc-china",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-bank-cn.bank.icbc-verification-password-after-label",
+      "name": "[SmsCode] 中国工商银行 工商银行",
+      "priority": 699,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?<=验证密码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.bank.icbc",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-carrier-cn.carrier.china-mobile-cloud-drive-reward-code-after-label",
+      "name": "[SmsCode] 中国移动云盘 中国移动云盘",
+      "priority": 698,
+      "match": {
+        "body_must_contain": [
+          "领奖验证码"
+        ],
+        "body_pattern": "(?<=领奖验证码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.carrier.china-mobile-cloud-drive",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-carrier-cn.carrier.china-mobile-verification-password-after-label",
+      "name": "[SmsCode] 中国移动 中国移动",
+      "priority": 696,
+      "match": {
+        "body_must_contain": [
+          "验证密码"
+        ],
+        "body_pattern": "(?<=验证密码[:：])(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.carrier.china-mobile",
+      "created_at": "2026-12-04"
+    },
+    {
+      "id": "xsc-portal-cn.portal.unified-login-sdp-login-code-after-label",
+      "name": "[SmsCode] 统一门户登录 SDP统一门户",
+      "priority": 695,
+      "match": {
+        "body_must_contain": [
+          "登录验证码"
+        ],
+        "body_pattern": "(?:(?<=登录验证码[:：])|(?<=登录验证码为[:：]))(\\d{4,8})(?!(?:[0-9A-Za-z]|(?:bytes|byte|mb|gb|kb|tb|pb|元|角|分|块|年|月|日|号|时|点|點|秒)))"
+      },
+      "action": {
+        "category": "otp",
+        "sub_category": "otp",
+        "extract": {
+          "otp_code": "$1"
+        },
+        "notification": "otp_popup"
+      },
+      "contributed_by": "converted from magisk3171/smscode-rules cn.portal.unified-login",
+      "created_at": "2026-12-04"
+    }
+  ]
+}
